@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"loaded=24, rejected=0","loaded=24, rejected=0",PASS,"Loaded 24 rows from practice-data.csv; see output/run-output.txt"
+T02,Missing or empty input,"loaded=0, rejected=0, balances=0","loaded=0, rejected=0, balances=0",PASS,"Header-only CSV: no crash, no invented values"
+T03,Constraint violation,"loaded=1, rejected=4","loaded=1, rejected=4",PASS,"Rejected: negative qty, bad direction, duplicate id, blank sku"

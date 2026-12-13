@@ -1,0 +1,34 @@
+=== Practice data: balances per SKU @ warehouse ===
+SKU-001 @ WH-A      4
+SKU-001 @ WH-B     10
+SKU-002 @ WH-A    -23
+SKU-003 @ WH-A      8
+SKU-003 @ WH-B     12
+SKU-004 @ WH-A     -5
+SKU-004 @ WH-B     14
+SKU-005 @ WH-A      0
+SKU-005 @ WH-B     -3
+SKU-006 @ WH-A     12
+SKU-006 @ WH-B      6
+SKU-007 @ WH-B      4
+SKU-008 @ WH-A      4
+SKU-008 @ WH-B     -6
+
+Negative balances (more OUT than IN recorded):
+  SKU-002 @ WH-A    -23
+  SKU-004 @ WH-A     -5
+  SKU-005 @ WH-B     -3
+  SKU-008 @ WH-B     -6
+
+=== Constraint-violation test: rejection reasons ===
+  line 3: quantity must be > 0, got: -5
+  line 4: direction must be 'in' or 'out', got: sideways
+  SYN-0001: duplicate movement_id
+  line 6: sku is missing
+
+Immutability: Movement has only getters; id stays 'DEMO-1' (no setter exists, fields are final).
+
+=== Validation summary ===
+T01,Normal input,"loaded=24, rejected=0","loaded=24, rejected=0",PASS,"Loaded 24 rows from practice-data.csv; see output/run-output.txt"
+T02,Missing or empty input,"loaded=0, rejected=0, balances=0","loaded=0, rejected=0, balances=0",PASS,"Header-only CSV: no crash, no invented values"
+T03,Constraint violation,"loaded=1, rejected=4","loaded=1, rejected=4",PASS,"Rejected: negative qty, bad direction, duplicate id, blank sku"
